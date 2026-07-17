@@ -1,0 +1,21 @@
+{
+  "name": "talentohumano-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ARKHO Talento Humano — Asistente RAG de RRHH (monorepo: infraestructura, apps web, MCP)",
+  "workspaces": [
+    "Infraestructura",
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:infra": "npm run build --workspace @talentohumano/infra",
+    "test": "npm run test --workspaces --if-present",
+    "synth": "npm run synth --workspace @talentohumano/infra",
+    "deploy": "npm run deploy --workspace @talentohumano/infra",
+    "destroy": "npm run destroy --workspace @talentohumano/infra"
+  },
+  "dependencies": {
+    "awspm-cli": "^1.0.2"
+  }
+}

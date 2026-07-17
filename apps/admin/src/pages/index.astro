@@ -1,0 +1,15 @@
+---
+import AdminShell from '../layouts/AdminShell.astro';
+import UploadPage from '../components/UploadPage';
+
+const apiUrl = import.meta.env.PUBLIC_ADMIN_API_URL ?? '';
+---
+
+<AdminShell
+  title="Subir archivos — Talento Humano ARKHO"
+  active="upload"
+  pageTitle="Subir archivos"
+  pageDescription="Carga PDFs y URLs para que el chatbot pueda responder con esa información."
+>
+  <UploadPage client:load apiUrl={apiUrl} />
+</AdminShell>

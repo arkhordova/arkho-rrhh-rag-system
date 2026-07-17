@@ -1,0 +1,27 @@
+# Build spec para AWS Amplify Hosting.
+#
+# Igual que apps/chat/amplify.yml: requiere la variable de entorno
+# AMPLIFY_MONOREPO_APP_ROOT=apps/admin (o el campo "App root directory"
+# equivalente) en la app Amplify conectada a esta carpeta. Los comandos suben
+# al root del monorepo para npm ci (ahí vive package-lock.json) y vuelven a
+# bajar para el build.
+#
+# Variable de entorno requerida en la consola de Amplify:
+#   PUBLIC_ADMIN_API_URL = <AdminApiUrl del stack TalentoHumanoCore>
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - cd ../.. && npm ci
+    build:
+      commands:
+        - cd ../.. && npm run build --workspace @talentohumano/admin
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+      - ../../node_modules/**/*

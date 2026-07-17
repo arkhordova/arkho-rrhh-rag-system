@@ -1,0 +1,48 @@
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 26px;
+  padding: 0;
+  border-radius: var(--th-radius-full);
+  border: 1px solid var(--th-color-border);
+  background: var(--th-color-border);
+  cursor: pointer;
+  transition:
+    background-color var(--th-transition-base),
+    border-color var(--th-transition-base);
+}
+
+.theme-toggle[aria-checked='true'] {
+  background: var(--th-color-primary);
+  border-color: var(--th-color-primary);
+}
+
+.theme-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--th-color-bg);
+  color: var(--th-color-text);
+  box-shadow: var(--th-shadow-sm);
+  transition: transform var(--th-transition-base);
+}
+
+.theme-toggle[aria-checked='true'] .theme-toggle-thumb {
+  transform: translateX(22px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-toggle-thumb {
+    transition: none;
+  }
+}

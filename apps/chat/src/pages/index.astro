@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChatApp from '../components/ChatApp';
+
+const apiUrl = import.meta.env.PUBLIC_CHAT_API_URL ?? '';
+---
+
+<BaseLayout title="Chat de Talento Humano — ARKHO">
+  <ChatApp client:load apiUrl={apiUrl} />
+</BaseLayout>

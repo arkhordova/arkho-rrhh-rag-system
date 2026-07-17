@@ -1,0 +1,82 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Sidebar, { type NavKey } from '../components/Sidebar';
+import ThemeToggle from '../components/ThemeToggle';
+
+interface Props {
+  title: string;
+  active: NavKey;
+  pageTitle: string;
+  pageDescription: string;
+}
+
+const { title, active, pageTitle, pageDescription } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <div class="shell">
+    <Sidebar client:load active={active} />
+    <div class="shell-content">
+      <div class="shell-inner">
+        <header class="shell-topbar">
+          <div class="shell-topbar-text">
+            <h1>{pageTitle}</h1>
+            <p>{pageDescription}</p>
+          </div>
+          <ThemeToggle client:load />
+        </header>
+        <main class="shell-main">
+          <slot />
+        </main>
+      </div>
+    </div>
+  </div>
+  <style>
+    .shell {
+      min-height: 100vh;
+    }
+
+    .shell-content {
+      margin-left: calc(var(--admin-sidebar-width, 260px) + var(--admin-sidebar-gap, 20px) * 2);
+      padding: var(--th-space-6) var(--th-space-6) var(--th-space-16);
+    }
+
+    .shell-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .shell-topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--th-space-4);
+      margin-bottom: var(--th-space-8);
+    }
+
+    .shell-topbar-text h1 {
+      margin: 0;
+      font-size: var(--th-text-2xl);
+      font-weight: var(--th-font-bold);
+    }
+
+    .shell-topbar-text p {
+      margin: var(--th-space-1) 0 0;
+      color: var(--th-color-text-muted);
+      font-size: var(--th-text-sm);
+    }
+
+    @media (max-width: 880px) {
+      .shell-content {
+        margin-left: 0;
+        padding: var(--th-space-16) var(--th-space-4) var(--th-space-12);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shell-topbar {
+        flex-direction: column;
+      }
+    }
+  </style>
+</BaseLayout>

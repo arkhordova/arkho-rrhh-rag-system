@@ -1,0 +1,60 @@
+---
+import '@talentohumano/design-tokens/src/tokens.css';
+import '../styles/shared.css';
+import favicon from '../../assets/logo.ico';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="icon" href={favicon} />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('th-theme');
+          var theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+    <style is:global>
+      html,
+      body {
+        margin: 0;
+        background: var(--th-color-bg);
+        color: var(--th-color-text);
+        font-family: var(--th-font-sans);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      ::selection {
+        background: var(--th-color-primary);
+        color: var(--th-color-on-primary);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--th-color-focus-ring);
+        outline-offset: 2px;
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+---
+import AdminShell from '../layouts/AdminShell.astro';
+import DocumentsPage from '../components/DocumentsPage';
+
+const apiUrl = import.meta.env.PUBLIC_ADMIN_API_URL ?? '';
+---
+
+<AdminShell
+  title="Documentos — Talento Humano ARKHO"
+  active="documents"
+  pageTitle="Documentos"
+  pageDescription="Consulta el estado de indexación y administra lo que ya se cargó."
+>
+  <DocumentsPage client:load apiUrl={apiUrl} />
+</AdminShell>

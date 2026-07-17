@@ -1,0 +1,180 @@
+/**
+ * Talento Humano (ARKHO) — design tokens.
+ *
+ * Single source of truth for color and typography, shared by the chat app
+ * and the admin console. Colors follow ARKHO's brand palette: Verde ARKHO
+ * (#38E0A8) as the primary accent, Azul ARKHO (#2E3D53) as the primary
+ * neutral/text tone. Every semantic token (--th-color-primary, etc.) derives
+ * from the green and navy scales below, so a rebrand only touches this file.
+ *
+ * Usage: import this file once in each app's base layout, then reference
+ * the semantic tokens (--th-color-*, --th-font-*, --th-space-*, ...) from
+ * component CSS. Avoid reaching for --th-green-N/--th-navy-N directly
+ * outside this file — that's what the semantic tokens are for.
+ */
+
+:root {
+  /* ── Green scale (brand: "Verde ARKHO") ──────────────────────────────────
+     600 is the exact brand hex (#38E0A8); 700/500/400/300 are the official
+     secondary swatches; 50/100/200/800/900/950 are tints/shades derived from
+     them to fill out a full scale. */
+  --th-green-50: #ecf9f5;
+  --th-green-100: #d3f3e9;
+  --th-green-200: #a2ebd4;
+  --th-green-300: #69ecc1;
+  --th-green-400: #50e7b4;
+  --th-green-500: #38f1cd;
+  --th-green-600: #38e0a8;
+  --th-green-700: #27b791;
+  --th-green-800: #1c9270;
+  --th-green-900: #166952;
+  --th-green-950: #0f3d30;
+
+  /* ── Navy scale (brand: "Azul ARKHO") — neutrals, text, surfaces, borders ─
+     900 is the exact brand hex (#2E3D53); 950/800/700/600 are the official
+     secondary swatches; 50/100/200/300/400/500 are tints derived from them. */
+  --th-navy-50: #f6f7f8;
+  --th-navy-100: #e9eaed;
+  --th-navy-200: #d1d6db;
+  --th-navy-300: #b3bcc6;
+  --th-navy-400: #95a2b2;
+  --th-navy-500: #768aa2;
+  --th-navy-600: #5f7993;
+  --th-navy-700: #526983;
+  --th-navy-800: #42536c;
+  --th-navy-900: #2e3d53;
+  --th-navy-950: #233043;
+
+  /* ── Brand gradients (decorative use — hero/marketing accents, not for
+     buttons or text; use the semantic tokens below for UI elements) ──────── */
+  --th-gradient-violet-teal: linear-gradient(135deg, #8d97c4, #5dbba0);
+  --th-gradient-teal-navy: linear-gradient(135deg, #5aa89d, #144b82);
+
+  /* ── Status scale (document/ingestion states, alerts) ────────────────── */
+  --th-amber-500: #f59e0b;
+  --th-amber-700: #b45309;
+  --th-red-500: #ef4444;
+  --th-red-700: #b91c1c;
+  --th-blue-500: #3b82f6;
+  --th-blue-700: #1d4ed8;
+
+  /* ── Semantic color tokens ─────────────────────────────────────────────
+     Components should reference these, not the raw scales above. */
+  --th-color-primary: var(--th-green-600);
+  --th-color-primary-hover: var(--th-green-700);
+  --th-color-primary-active: var(--th-green-800);
+  /* Verde ARKHO is bright/light, so on-primary text is dark navy (not
+     white) to keep sufficient contrast — verified ~6.5:1. */
+  --th-color-on-primary: var(--th-navy-900);
+
+  --th-color-bg: #ffffff;
+  --th-color-surface: var(--th-navy-50);
+  --th-color-surface-hover: var(--th-navy-100);
+  --th-color-border: var(--th-navy-200);
+
+  --th-color-text: var(--th-navy-900);
+  --th-color-text-muted: var(--th-navy-500);
+  --th-color-text-on-primary: var(--th-color-on-primary);
+
+  /* A step darker than --th-color-primary so the ring stays visible (~4:1)
+     against light surfaces. */
+  --th-color-focus-ring: var(--th-green-800);
+
+  /* Status — used for document badges (PENDING/INDEXING/INDEXED/FAILED) and alerts */
+  --th-color-success: var(--th-green-900);
+  --th-color-success-bg: var(--th-green-50);
+  --th-color-warning: var(--th-amber-700);
+  --th-color-warning-bg: #fffbeb;
+  --th-color-error: var(--th-red-700);
+  --th-color-error-bg: #fef2f2;
+  --th-color-info: var(--th-blue-700);
+  --th-color-info-bg: #eff6ff;
+
+  /* ── Typography ───────────────────────────────────────────────────────
+     System-font-first: zero webfont loading, works everywhere. If an app
+     wants to load Inter as an enhancement, it can — the stack falls back
+     cleanly either way. */
+  --th-font-sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif;
+  --th-font-mono:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  --th-text-xs: 0.75rem;
+  --th-text-sm: 0.875rem;
+  --th-text-base: 1rem;
+  --th-text-lg: 1.125rem;
+  --th-text-xl: 1.25rem;
+  --th-text-2xl: 1.5rem;
+  --th-text-3xl: 1.875rem;
+
+  --th-font-normal: 400;
+  --th-font-medium: 500;
+  --th-font-semibold: 600;
+  --th-font-bold: 700;
+
+  --th-leading-tight: 1.25;
+  --th-leading-normal: 1.5;
+  --th-leading-relaxed: 1.7;
+
+  /* ── Spacing (4px grid) ───────────────────────────────────────────────── */
+  --th-space-1: 0.25rem;
+  --th-space-2: 0.5rem;
+  --th-space-3: 0.75rem;
+  --th-space-4: 1rem;
+  --th-space-5: 1.25rem;
+  --th-space-6: 1.5rem;
+  --th-space-8: 2rem;
+  --th-space-12: 3rem;
+  --th-space-16: 4rem;
+
+  /* ── Shape ────────────────────────────────────────────────────────────── */
+  --th-radius-sm: 6px;
+  --th-radius-md: 10px;
+  --th-radius-lg: 16px;
+  --th-radius-full: 9999px;
+
+  --th-shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.06);
+  --th-shadow-md: 0 4px 12px 0 rgb(15 23 42 / 0.08);
+  --th-shadow-lg: 0 12px 32px 0 rgb(15 23 42 / 0.12);
+
+  /* ── Motion ───────────────────────────────────────────────────────────── */
+  --th-transition-fast: 120ms ease;
+  --th-transition-base: 200ms ease;
+}
+
+/**
+ * Dark theme — activated by setting data-theme="dark" on <html> (or any
+ * ancestor). Apps that don't opt in (no data-theme attribute set) keep the
+ * light theme above untouched, so this is safe to share across apps.
+ */
+:root[data-theme='dark'] {
+  --th-color-primary: var(--th-green-500);
+  --th-color-primary-hover: var(--th-green-400);
+  --th-color-primary-active: var(--th-green-300);
+  --th-color-on-primary: var(--th-navy-900);
+
+  --th-color-bg: var(--th-navy-950);
+  --th-color-surface: var(--th-navy-800);
+  --th-color-surface-hover: var(--th-navy-700);
+  --th-color-border: var(--th-navy-700);
+
+  --th-color-text: var(--th-navy-50);
+  --th-color-text-muted: var(--th-navy-400);
+  --th-color-text-on-primary: var(--th-color-on-primary);
+
+  --th-color-focus-ring: var(--th-green-400);
+
+  --th-color-success: var(--th-green-400);
+  --th-color-success-bg: rgb(56 224 168 / 0.14);
+  --th-color-warning: var(--th-amber-500);
+  --th-color-warning-bg: rgb(245 158 11 / 0.14);
+  --th-color-error: #f87171;
+  --th-color-error-bg: rgb(239 68 68 / 0.14);
+  --th-color-info: #60a5fa;
+  --th-color-info-bg: rgb(59 130 246 / 0.14);
+
+  --th-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --th-shadow-md: 0 4px 12px 0 rgb(0 0 0 / 0.45);
+  --th-shadow-lg: 0 12px 32px 0 rgb(0 0 0 / 0.5);
+}

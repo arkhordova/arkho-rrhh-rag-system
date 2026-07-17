@@ -1,0 +1,191 @@
+:root {
+  --admin-sidebar-width: 260px;
+  --admin-sidebar-gap: 20px;
+}
+
+.sidebar-floating {
+  position: fixed;
+  top: var(--admin-sidebar-gap);
+  left: var(--admin-sidebar-gap);
+  bottom: var(--admin-sidebar-gap);
+  width: var(--admin-sidebar-width);
+  display: flex;
+  flex-direction: column;
+  background: var(--th-color-surface);
+  border: 1px solid var(--th-color-border);
+  border-radius: var(--th-radius-lg);
+  box-shadow: var(--th-shadow-lg);
+  padding: var(--th-space-5) var(--th-space-3);
+  z-index: 40;
+  transition:
+    background-color var(--th-transition-base),
+    border-color var(--th-transition-base),
+    transform var(--th-transition-base);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--th-space-3);
+  padding: 0 var(--th-space-2) var(--th-space-5);
+  border-bottom: 1px solid var(--th-color-border);
+  margin-bottom: var(--th-space-4);
+}
+
+.sidebar-logo {
+  display: block;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: var(--th-radius-md);
+  object-fit: cover;
+}
+
+.sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: var(--th-leading-tight);
+}
+
+.sidebar-brand-text strong {
+  font-size: var(--th-text-sm);
+  font-weight: var(--th-font-semibold);
+  color: var(--th-color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-brand-text span {
+  font-size: var(--th-text-xs);
+  color: var(--th-color-text-muted);
+}
+
+.sidebar-close {
+  display: none;
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: var(--th-color-text-muted);
+  cursor: pointer;
+  padding: var(--th-space-1);
+  border-radius: var(--th-radius-sm);
+}
+
+.sidebar-close:hover {
+  background: var(--th-color-surface-hover);
+  color: var(--th-color-text);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--th-space-1);
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--th-space-3);
+  padding: var(--th-space-2) var(--th-space-3);
+  border-radius: var(--th-radius-md);
+  color: var(--th-color-text-muted);
+  text-decoration: none;
+  transition:
+    background-color var(--th-transition-fast),
+    color var(--th-transition-fast);
+}
+
+.sidebar-nav-item:hover {
+  background: var(--th-color-surface-hover);
+  color: var(--th-color-text);
+}
+
+.sidebar-nav-item.is-active {
+  background: var(--th-color-primary);
+  color: var(--th-color-on-primary);
+}
+
+.sidebar-nav-item.is-active .sidebar-nav-hint {
+  color: var(--th-color-on-primary);
+  opacity: 0.75;
+}
+
+.sidebar-nav-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.sidebar-nav-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: var(--th-leading-tight);
+}
+
+.sidebar-nav-title {
+  font-size: var(--th-text-sm);
+  font-weight: var(--th-font-medium);
+}
+
+.sidebar-nav-hint {
+  font-size: var(--th-text-xs);
+  color: var(--th-color-text-muted);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: var(--th-space-3) var(--th-space-2) 0;
+  border-top: 1px solid var(--th-color-border);
+  font-size: var(--th-text-xs);
+  color: var(--th-color-text-muted);
+}
+
+.sidebar-mobile-toggle {
+  display: none;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 880px) {
+  .sidebar-floating {
+    transform: translateX(calc(-100% - var(--admin-sidebar-gap)));
+  }
+
+  .sidebar-floating.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close {
+    display: inline-flex;
+  }
+
+  .sidebar-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: var(--admin-sidebar-gap);
+    left: var(--admin-sidebar-gap);
+    width: 42px;
+    height: 42px;
+    border-radius: var(--th-radius-md);
+    background: var(--th-color-surface);
+    border: 1px solid var(--th-color-border);
+    color: var(--th-color-text);
+    box-shadow: var(--th-shadow-md);
+    cursor: pointer;
+    z-index: 30;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / 0.4);
+    z-index: 35;
+  }
+}

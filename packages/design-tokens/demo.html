@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Talento Humano — Design Tokens</title>
+    <link rel="stylesheet" href="./src/tokens.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: var(--th-font-sans);
+        color: var(--th-color-text);
+        background: var(--th-color-bg);
+        padding: var(--th-space-8);
+      }
+      h1 {
+        font-size: var(--th-text-3xl);
+        font-weight: var(--th-font-bold);
+        margin: 0 0 var(--th-space-2);
+      }
+      h2 {
+        font-size: var(--th-text-xl);
+        font-weight: var(--th-font-semibold);
+        margin: var(--th-space-12) 0 var(--th-space-4);
+        border-bottom: 1px solid var(--th-color-border);
+        padding-bottom: var(--th-space-2);
+      }
+      p.lead {
+        color: var(--th-color-text-muted);
+        font-size: var(--th-text-lg);
+        margin: 0 0 var(--th-space-8);
+      }
+      .swatch-row {
+        display: flex;
+        gap: var(--th-space-3);
+        flex-wrap: wrap;
+      }
+      .swatch {
+        width: 88px;
+      }
+      .swatch .box {
+        height: 56px;
+        border-radius: var(--th-radius-md);
+        border: 1px solid var(--th-color-border);
+      }
+      .swatch .label {
+        font-size: var(--th-text-xs);
+        color: var(--th-color-text-muted);
+        margin-top: var(--th-space-1);
+        font-family: var(--th-font-mono);
+      }
+      .type-row {
+        display: flex;
+        align-items: baseline;
+        gap: var(--th-space-4);
+        margin-bottom: var(--th-space-3);
+      }
+      .type-row .label {
+        width: 80px;
+        color: var(--th-color-text-muted);
+        font-size: var(--th-text-xs);
+        font-family: var(--th-font-mono);
+      }
+      .badges {
+        display: flex;
+        gap: var(--th-space-3);
+        flex-wrap: wrap;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: var(--th-space-1) var(--th-space-3);
+        border-radius: var(--th-radius-full);
+        font-size: var(--th-text-sm);
+        font-weight: var(--th-font-medium);
+      }
+      .badge.pending {
+        background: var(--th-color-surface);
+        color: var(--th-color-text-muted);
+      }
+      .badge.indexing {
+        background: var(--th-color-info-bg);
+        color: var(--th-color-info);
+      }
+      .badge.indexed {
+        background: var(--th-color-success-bg);
+        color: var(--th-color-success);
+      }
+      .badge.failed {
+        background: var(--th-color-error-bg);
+        color: var(--th-color-error);
+      }
+      .buttons {
+        display: flex;
+        gap: var(--th-space-3);
+        align-items: center;
+      }
+      button {
+        font-family: var(--th-font-sans);
+        font-size: var(--th-text-sm);
+        font-weight: var(--th-font-medium);
+        border-radius: var(--th-radius-md);
+        padding: var(--th-space-2) var(--th-space-5);
+        border: 1px solid transparent;
+        cursor: pointer;
+      }
+      button.primary {
+        background: var(--th-color-primary);
+        color: var(--th-color-on-primary);
+      }
+      button.primary:hover {
+        background: var(--th-color-primary-hover);
+      }
+      button.primary:active {
+        background: var(--th-color-primary-active);
+      }
+      button.secondary {
+        background: var(--th-color-bg);
+        color: var(--th-color-text);
+        border-color: var(--th-color-border);
+      }
+      button.secondary:hover {
+        background: var(--th-color-surface-hover);
+      }
+      button:focus-visible {
+        outline: 2px solid var(--th-color-focus-ring);
+        outline-offset: 2px;
+      }
+      .card {
+        background: var(--th-color-surface);
+        border: 1px solid var(--th-color-border);
+        border-radius: var(--th-radius-lg);
+        box-shadow: var(--th-shadow-sm);
+        padding: var(--th-space-6);
+        max-width: 420px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Talento Humano — Design Tokens</h1>
+    <p class="lead">Paleta verde y tipografía compartidas por el chat y la consola de administración.</p>
+
+    <h2>Escala verde</h2>
+    <div class="swatch-row">
+      <div class="swatch"><div class="box" style="background: var(--th-green-50)"></div><div class="label">50</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-green-100)"></div><div class="label">100</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-green-200)"></div><div class="label">200</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-green-300)"></div><div class="label">300</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-green-400)"></div><div class="label">400</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-green-500)"></div><div class="label">500</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-green-600)"></div><div class="label">600 (primary)</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-green-700)"></div><div class="label">700 (hover)</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-green-800)"></div><div class="label">800 (active)</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-green-900)"></div><div class="label">900</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-green-950)"></div><div class="label">950</div></div>
+    </div>
+
+    <h2>Escala navy</h2>
+    <div class="swatch-row">
+      <div class="swatch"><div class="box" style="background: var(--th-navy-50)"></div><div class="label">50</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-navy-100)"></div><div class="label">100</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-navy-200)"></div><div class="label">200</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-navy-300)"></div><div class="label">300</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-navy-400)"></div><div class="label">400</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-navy-500)"></div><div class="label">500</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-navy-600)"></div><div class="label">600</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-navy-700)"></div><div class="label">700</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-navy-800)"></div><div class="label">800</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-navy-900)"></div><div class="label">900 (text)</div></div>
+      <div class="swatch"><div class="box" style="background: var(--th-navy-950)"></div><div class="label">950</div></div>
+    </div>
+
+    <h2>Botones (color primario)</h2>
+    <div class="buttons">
+      <button class="primary">Guardar</button>
+      <button class="secondary">Cancelar</button>
+    </div>
+
+    <h2>Badges de estado de documentos</h2>
+    <div class="badges">
+      <span class="badge pending">PENDING</span>
+      <span class="badge indexing">INDEXING</span>
+      <span class="badge indexed">INDEXED</span>
+      <span class="badge failed">FAILED</span>
+    </div>
+
+    <h2>Tipografía</h2>
+    <div class="type-row"><span class="label">3xl / bold</span><span style="font-size: var(--th-text-3xl); font-weight: var(--th-font-bold)">Talento Humano ARKHO</span></div>
+    <div class="type-row"><span class="label">xl / semibold</span><span style="font-size: var(--th-text-xl); font-weight: var(--th-font-semibold)">Consulta tus beneficios</span></div>
+    <div class="type-row"><span class="label">base / normal</span><span style="font-size: var(--th-text-base)">Texto de párrafo estándar para respuestas del chat.</span></div>
+    <div class="type-row"><span class="label">sm / muted</span><span style="font-size: var(--th-text-sm); color: var(--th-color-text-muted)">Texto secundario, metadatos, timestamps.</span></div>
+    <div class="type-row"><span class="label">mono</span><span style="font-family: var(--th-font-mono); font-size: var(--th-text-sm)">manual-onboarding.pdf</span></div>
+
+    <h2>Tarjeta (surface + shadow + radius)</h2>
+    <div class="card">
+      <strong>Fuente: manual-onboarding.pdf, página 3</strong>
+      <p style="color: var(--th-color-text-muted); margin: var(--th-space-2) 0 0">
+        Ejemplo de tarjeta de resultado en el chat, usando --th-color-surface,
+        --th-shadow-sm y --th-radius-lg.
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,193 @@
+.upload-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.upload-summary {
+  font-size: var(--th-text-xs);
+  font-weight: var(--th-font-medium);
+  color: var(--th-color-primary);
+  background: var(--th-color-success-bg);
+  padding: var(--th-space-1) var(--th-space-3);
+  border-radius: var(--th-radius-full);
+  white-space: nowrap;
+}
+
+.upload-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--th-space-1);
+  text-align: center;
+  padding: var(--th-space-8) var(--th-space-4);
+  border: 1.5px dashed var(--th-color-border);
+  border-radius: var(--th-radius-lg);
+  color: var(--th-color-text-muted);
+  cursor: pointer;
+  transition:
+    border-color var(--th-transition-fast),
+    background-color var(--th-transition-fast);
+}
+
+.upload-dropzone:hover,
+.upload-dropzone:focus-visible {
+  border-color: var(--th-color-primary);
+  background: var(--th-color-surface-hover);
+}
+
+.upload-dropzone.is-dragging {
+  border-color: var(--th-color-primary);
+  background: var(--th-color-success-bg);
+  color: var(--th-color-primary);
+}
+
+.upload-dropzone svg {
+  color: var(--th-color-primary);
+}
+
+.upload-dropzone p {
+  margin: var(--th-space-2) 0 0;
+  font-size: var(--th-text-sm);
+  color: var(--th-color-text);
+}
+
+.upload-dropzone-link {
+  color: var(--th-color-primary);
+  font-weight: var(--th-font-medium);
+  text-decoration: underline;
+}
+
+.upload-dropzone-hint {
+  font-size: var(--th-text-xs);
+  color: var(--th-color-text-muted);
+}
+
+.upload-queue {
+  list-style: none;
+  margin: var(--th-space-4) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--th-space-2);
+}
+
+.upload-queue-item {
+  display: flex;
+  align-items: center;
+  gap: var(--th-space-3);
+  padding: var(--th-space-3);
+  border: 1px solid var(--th-color-border);
+  border-radius: var(--th-radius-md);
+  background: var(--th-color-bg);
+  animation: upload-item-in 0.15s ease;
+}
+
+@keyframes upload-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.upload-queue-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--th-color-text-muted);
+}
+
+.upload-queue-item.status-done .upload-queue-icon {
+  color: var(--th-color-success);
+}
+
+.upload-queue-item.status-error .upload-queue-icon {
+  color: var(--th-color-error);
+}
+
+.upload-queue-item.status-uploading .upload-queue-icon {
+  color: var(--th-color-primary);
+}
+
+.upload-queue-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--th-space-1);
+  min-width: 0;
+  flex: 1;
+}
+
+.upload-queue-name {
+  font-size: var(--th-text-sm);
+  font-weight: var(--th-font-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upload-queue-hint {
+  font-size: var(--th-text-xs);
+  color: var(--th-color-text-muted);
+}
+
+.upload-queue-error {
+  font-size: var(--th-text-xs);
+  color: var(--th-color-error);
+}
+
+.upload-progress {
+  height: 6px;
+  background: var(--th-color-border);
+  border-radius: var(--th-radius-full);
+  overflow: hidden;
+}
+
+.upload-progress-bar {
+  height: 100%;
+  background: var(--th-color-primary);
+  transition: width 0.15s ease;
+}
+
+.upload-queue-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--th-space-2);
+  flex-shrink: 0;
+}
+
+.upload-queue-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--th-radius-full);
+  border: none;
+  background: transparent;
+  color: var(--th-color-text-muted);
+  font-size: var(--th-text-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.upload-queue-remove:hover {
+  background: var(--th-color-surface-hover);
+  color: var(--th-color-text);
+}
+
+.upload-page .admin-card:last-child {
+  margin-top: var(--th-space-6);
+}
+
+.spin {
+  animation: upload-spin 0.8s linear infinite;
+}
+
+@keyframes upload-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

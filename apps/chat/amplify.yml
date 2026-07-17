@@ -1,0 +1,28 @@
+# Build spec para AWS Amplify Hosting.
+#
+# Este archivo se usa cuando la app Amplify (Consola > Build settings) tiene
+# configurada la variable de entorno AMPLIFY_MONOREPO_APP_ROOT=apps/chat (o el
+# campo "App root directory" equivalente en la consola actual). Amplify clona
+# el repo completo pero ejecuta los comandos con cwd en esta carpeta — por eso
+# los pasos de instalación suben al root del monorepo (donde vive
+# package-lock.json) antes de correr npm ci, y bajan de nuevo para el build.
+#
+# Variable de entorno requerida en la consola de Amplify:
+#   PUBLIC_CHAT_API_URL = <ChatApiUrl del stack TalentoHumanoCore>
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - cd ../.. && npm ci
+    build:
+      commands:
+        - cd ../.. && npm run build --workspace @talentohumano/chat
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+      - ../../node_modules/**/*
