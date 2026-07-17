@@ -8,6 +8,7 @@ import { QueryConstruct } from './stacks/query-construct';
 import { DocumentsTableConstruct } from './stacks/documents-table-construct';
 import { AdminConstruct } from './stacks/admin-construct';
 import { McpConstruct } from './stacks/mcp-construct';
+import { DownloadsConstruct } from './stacks/downloads-construct';
 
 export interface TalentoHumanoCoreStackProps extends cdk.StackProps {
   /**
@@ -155,6 +156,19 @@ export class TalentoHumanoCoreStack extends cdk.Stack {
       description: 'Execution role for the Talento Humano MCP Lambda',
     });
 
+    // The downloads role is a plain CDK-managed role: unlike the others it
+    // never touches OpenSearch, so it doesn't need a deterministic name to be
+    // referenced by the AOSS data access policy before creation.
+    const downloadsRole = new iam.Role(this, 'DownloadsLambdaRole', {
+      assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com'),
+      managedPolicies: [
+        iam.ManagedPolicy.fromAwsManagedPolicyName(
+          'service-role/AWSLambdaBasicExecutionRole'
+        ),
+      ],
+      description: 'Execution role for the Talento Humano downloads Lambda',
+    });
+
     // ── Ingest Lambda ────────────────────────────────────────────────────────────
     const ingest = new IngestConstruct(this, 'Ingest', {
       documentsBucket: storage.bucket,
@@ -166,6 +180,15 @@ export class TalentoHumanoCoreStack extends cdk.Stack {
       account: this.account,
     });
 
+    // ── Downloads Lambda + API Gateway ───────────────────────────────────────────
+    // Created before Query/Mcp: both embed its API URL in their source links.
+    const downloads = new DownloadsConstruct(this, 'Downloads', {
+      documentsBucket: storage.bucket,
+      documentsTable: documentsTable.table,
+      lambdaRole: downloadsRole,
+      corsAllowedOrigins,
+    });
+
     // ── Query/Chat Lambda + API Gateway ──────────────────────────────────────────
     const query = new QueryConstruct(this, 'Query', {
       opensearchEndpoint: vectorStore.collectionEndpoint,
@@ -174,6 +197,7 @@ export class TalentoHumanoCoreStack extends cdk.Stack {
       region: this.region,
       account: this.account,
       corsAllowedOrigins,
+      downloadsBaseUrl: downloads.apiUrl,
     });
 
     // ── Admin console Lambda + API Gateway ───────────────────────────────────────
@@ -195,6 +219,7 @@ export class TalentoHumanoCoreStack extends cdk.Stack {
       region: this.region,
       account: this.account,
       corsAllowedOrigins,
+      downloadsBaseUrl: downloads.apiUrl,
     });
 
     // ── CloudFormation outputs ───────────────────────────────────────────────────
@@ -241,6 +266,12 @@ export class TalentoHumanoCoreStack extends cdk.Stack {
     new cdk.CfnOutput(this, 'AdminApiUrl', {
       value: admin.apiUrl,
       description: 'URL base de la API de la consola de administración',
+    });
+
+    new cdk.CfnOutput(this, 'DownloadsApiUrl', {
+      value: downloads.apiUrl,
+      description:
+        'URL base de la API de descarga de documentos (GET /documents/{docId}/download → redirige al PDF original)',
     });
 
     new cdk.CfnOutput(this, 'McpApiUrl', {

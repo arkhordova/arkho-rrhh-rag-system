@@ -118,6 +118,23 @@ describe('TalentoHumanoCoreStack (defaults / dev)', () => {
     }
   });
 
+  it('exposes the downloads GET /documents/{docId}/download route', () => {
+    template.hasResourceProperties('AWS::ApiGatewayV2::Route', {
+      RouteKey: 'GET /documents/{docId}/download',
+    });
+  });
+
+  it('passes the downloads API URL to the chat and MCP Lambdas as DOWNLOADS_BASE_URL', () => {
+    for (const functionName of ['talentohumano-chat', 'talentohumano-mcp']) {
+      template.hasResourceProperties('AWS::Lambda::Function', {
+        FunctionName: functionName,
+        Environment: {
+          Variables: Match.objectLike({ DOWNLOADS_BASE_URL: Match.anyValue() }),
+        },
+      });
+    }
+  });
+
   it('the MCP Lambda has no LLM_MODEL_ID env var — it never generates text, only retrieves', () => {
     template.hasResourceProperties('AWS::Lambda::Function', {
       FunctionName: 'talentohumano-mcp',
@@ -135,12 +152,12 @@ describe('TalentoHumanoCoreStack (defaults / dev)', () => {
     });
   });
 
-  it('defaults CORS to ["*"] on all three APIs', () => {
+  it('defaults CORS to ["*"] on all four APIs', () => {
     template.hasResourceProperties('AWS::ApiGatewayV2::Api', {
       CorsConfiguration: Match.objectLike({ AllowOrigins: ['*'] }),
     });
     const apis = template.findResources('AWS::ApiGatewayV2::Api');
-    expect(Object.keys(apis)).toHaveLength(3);
+    expect(Object.keys(apis)).toHaveLength(4);
   });
 
   it('defaults removal policies to DESTROY (dev-friendly)', () => {
@@ -169,9 +186,9 @@ describe('TalentoHumanoCoreStack (custom CORS)', () => {
   const corsOrigins = ['https://chat.example.com', 'https://admin.example.com'];
   const template = synthStack({ corsAllowedOrigins: corsOrigins });
 
-  it('applies the custom CORS origins to all three APIs', () => {
+  it('applies the custom CORS origins to all four APIs', () => {
     const apis = Object.values(template.findResources('AWS::ApiGatewayV2::Api'));
-    expect(apis).toHaveLength(3);
+    expect(apis).toHaveLength(4);
     for (const api of apis) {
       expect(api.Properties.CorsConfiguration.AllowOrigins).toEqual(corsOrigins);
     }

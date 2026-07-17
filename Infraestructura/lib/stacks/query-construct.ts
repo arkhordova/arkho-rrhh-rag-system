@@ -33,6 +33,8 @@ export interface QueryConstructProps {
   region: string;
   /** AWS account ID (for constructing Bedrock model ARNs). */
   account: string;
+  /** Base URL of the downloads API, used to build clickable source links. */
+  downloadsBaseUrl: string;
 }
 
 /**
@@ -112,6 +114,7 @@ export class QueryConstruct extends Construct {
           EMBEDDING_MODEL_ID: embeddingModelId,
           LLM_MODEL_ID: llmModelId,
           TOP_K: String(topK),
+          DOWNLOADS_BASE_URL: props.downloadsBaseUrl,
           AWS_NODEJS_CONNECTION_REUSE_ENABLED: "1",
         },
       },

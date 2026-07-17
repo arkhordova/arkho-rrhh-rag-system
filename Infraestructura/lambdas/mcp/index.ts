@@ -30,12 +30,13 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { CallToolRequestSchema, ErrorCode, ListToolsRequestSchema, McpError } from '@modelcontextprotocol/sdk/types.js';
 
-import { embed, createVectorStore, SearchHit } from '@talentohumano/rag-core';
+import { embed, createVectorStore, SearchHit, buildSourceUrl } from '@talentohumano/rag-core';
 
 const logger = new Logger({ serviceName: 'talentohumano-mcp' });
 
 const OPENSEARCH_ENDPOINT = requireEnv('OPENSEARCH_ENDPOINT');
 const OPENSEARCH_INDEX = process.env.OPENSEARCH_INDEX ?? 'talentohumano-docs';
+const DOWNLOADS_BASE_URL = requireEnv('DOWNLOADS_BASE_URL');
 const DEFAULT_TOP_K = 5;
 const MAX_TOP_K = 20;
 const TOOL_NAME = 'search_hr_knowledge';
@@ -64,8 +65,9 @@ function buildServer(): Server {
         description:
           'Busca fragmentos relevantes en la base de conocimiento de Talento Humano de ARKHO ' +
           '(onboarding, capacitaciones, beneficios) para una consulta dada. Devuelve los ' +
-          'fragmentos crudos con su fuente y página, para que el propio cliente MCP sintetice ' +
-          'la respuesta final.',
+          'fragmentos crudos con su fuente, página y un campo "url" para abrir el documento ' +
+          'original (el PDF en la página citada, o el enlace de la fuente), de modo que el ' +
+          'cliente MCP sintetice la respuesta final y pueda citar el enlace.',
         inputSchema: {
           type: 'object',
           properties: {
@@ -112,8 +114,16 @@ function buildServer(): Server {
     const vector = await embed(query);
     const hits: SearchHit[] = await vectorStore.search(vector, topK);
 
+    // Enrich each hit with a clickable link to its original source: the
+    // downloads endpoint (with #page=N) for stored PDFs, or the URL itself for
+    // URL-type documents. Absent when the source has no reachable original.
+    const enriched = hits.map((hit) => {
+      const url = buildSourceUrl(hit.source, DOWNLOADS_BASE_URL, hit.page);
+      return url ? { ...hit, url } : hit;
+    });
+
     return {
-      content: [{ type: 'text' as const, text: JSON.stringify(hits, null, 2) }],
+      content: [{ type: 'text' as const, text: JSON.stringify(enriched, null, 2) }],
     };
   });
 

@@ -29,6 +29,8 @@ export interface McpConstructProps {
   region: string;
   /** AWS account ID (for constructing Bedrock model ARNs). */
   account: string;
+  /** Base URL of the downloads API, used to build clickable source links. */
+  downloadsBaseUrl: string;
 }
 
 /**
@@ -103,6 +105,7 @@ export class McpConstruct extends Construct {
           OPENSEARCH_ENDPOINT: props.opensearchEndpoint,
           OPENSEARCH_INDEX: indexName,
           EMBEDDING_MODEL_ID: embeddingModelId,
+          DOWNLOADS_BASE_URL: props.downloadsBaseUrl,
           AWS_NODEJS_CONNECTION_REUSE_ENABLED: "1",
         },
       },

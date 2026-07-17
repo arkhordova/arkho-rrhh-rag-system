@@ -12,7 +12,7 @@
 import { Logger } from '@aws-lambda-powertools/logger';
 import type { APIGatewayProxyEventV2, APIGatewayProxyResultV2, Context } from 'aws-lambda';
 
-import { embed, generate, createVectorStore, SearchHit } from '@talentohumano/rag-core';
+import { embed, generate, createVectorStore, SearchHit, buildSourceUrl } from '@talentohumano/rag-core';
 
 const logger = new Logger({ serviceName: 'talentohumano-chat' });
 
@@ -20,6 +20,7 @@ const logger = new Logger({ serviceName: 'talentohumano-chat' });
 const OPENSEARCH_ENDPOINT = requireEnv('OPENSEARCH_ENDPOINT');
 const OPENSEARCH_INDEX = process.env.OPENSEARCH_INDEX ?? 'talentohumano-docs';
 const TOP_K = parseInt(process.env.TOP_K ?? '5', 10);
+const DOWNLOADS_BASE_URL = requireEnv('DOWNLOADS_BASE_URL');
 
 // Create the vector store client once (reused across warm invocations)
 const vectorStore = createVectorStore({
@@ -41,6 +42,12 @@ interface SourceCitation {
   source: string;
   /** Page number (1-based) for PDF documents, if available. */
   page?: number;
+  /**
+   * Clickable link to the original source: the downloads endpoint (with
+   * `#page=N`) for stored PDFs, or the original URL for URL-type documents.
+   * Absent when the source has no reachable original.
+   */
+  url?: string;
 }
 
 interface QueryResponse {
@@ -104,10 +111,14 @@ export async function handler(
 
     // Build source citations (deduplicate by source+page)
     const sources = deduplicateSources(
-      chunks.map((c) => ({
-        source: c.source,
-        ...(c.page !== undefined ? { page: c.page } : {}),
-      }))
+      chunks.map((c) => {
+        const url = buildSourceUrl(c.source, DOWNLOADS_BASE_URL, c.page);
+        return {
+          source: c.source,
+          ...(c.page !== undefined ? { page: c.page } : {}),
+          ...(url ? { url } : {}),
+        };
+      })
     );
 
     const responseBody: QueryResponse = {

@@ -210,16 +210,27 @@ export default function ChatApp({ apiUrl }: ChatAppProps) {
                     {message.sources && message.sources.length > 0 && (
                       <div class="chat-sources">
                         <span class="chat-sources-label">Fuentes</span>
-                        {message.sources.map((source, sourceIndex) => (
-                          <span
-                            class="chat-source-pill"
-                            key={sourceIndex}
-                            title={source.source}
-                          >
-                            {formatSource(source.source)}
-                            {source.page !== undefined ? ` · pág. ${source.page}` : ''}
-                          </span>
-                        ))}
+                        {message.sources.map((source, sourceIndex) => {
+                          const label = `${formatSource(source.source)}${
+                            source.page !== undefined ? ` · pág. ${source.page}` : ''
+                          }`;
+                          return source.url ? (
+                            <a
+                              class="chat-source-pill"
+                              key={sourceIndex}
+                              href={source.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title={`Abrir fuente: ${source.source}`}
+                            >
+                              {label}
+                            </a>
+                          ) : (
+                            <span class="chat-source-pill" key={sourceIndex} title={source.source}>
+                              {label}
+                            </span>
+                          );
+                        })}
                       </div>
                     )}
                   </div>

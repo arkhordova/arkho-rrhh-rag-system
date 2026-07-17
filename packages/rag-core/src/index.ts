@@ -6,3 +6,7 @@ export { chunkText, chunkPages, Chunk } from './chunker';
 export { embed } from './embedder';
 export { buildUserPrompt, generate } from './generator';
 export * from './vectorstore';
+// buildSourceUrl only — imported directly from ./documents/links (not the
+// ./documents barrel) so query/MCP don't inherit DocumentsRepository's DynamoDB
+// SDK dependency.
+export { buildSourceUrl } from './documents/links';

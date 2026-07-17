@@ -340,6 +340,7 @@
 }
 
 .chat-source-pill {
+  display: inline-block;
   font-family: var(--th-font-mono);
   font-size: var(--th-text-xs);
   color: var(--th-color-text-muted);
@@ -351,6 +352,24 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Clickable variant: the pill is an <a> when the source has a reachable original. */
+a.chat-source-pill {
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+a.chat-source-pill:hover {
+  color: var(--th-color-text);
+  border-color: var(--th-color-accent);
+  background: var(--th-color-surface-hover);
+}
+
+a.chat-source-pill:focus-visible {
+  outline: 2px solid var(--th-color-focus-ring);
+  outline-offset: 2px;
 }
 
 /* Typing indicator */

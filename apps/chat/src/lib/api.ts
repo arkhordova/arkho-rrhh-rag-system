@@ -2,6 +2,11 @@
 export interface ChatSource {
   source: string;
   page?: number;
+  /**
+   * Clickable link to the original source (download endpoint for stored PDFs,
+   * with `#page=N`, or the original URL). Absent when there's no reachable file.
+   */
+  url?: string;
 }
 
 /** Response body from POST /query. */
